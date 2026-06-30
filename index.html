@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل المقابلة الشامل | Interview Master Guide</title>
+<style>
+  :root{
+    --bg:#0d1117;
+    --bg2:#161b22;
+    --bg3:#1c2330;
+    --card:#1a2230;
+    --accent:#4f9dff;
+    --accent2:#7c5cff;
+    --accent3:#22c55e;
+    --gold:#f5b301;
+    --text:#e6edf3;
+    --muted:#9aa7b4;
+    --border:#2a3340;
+    --code:#0b1020;
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",Tahoma,system-ui,sans-serif;
+    background:linear-gradient(180deg,#0d1117,#0b0f15);
+    color:var(--text);
+    line-height:1.95;
+    font-size:17px;
+  }
+  /* ===== HEADER ===== */
+  header.hero{
+    position:relative;
+    padding:70px 20px 60px;
+    text-align:center;
+    background:radial-gradient(1200px 500px at 50% -100px,rgba(79,157,255,.25),transparent),
+               radial-gradient(900px 400px at 80% 0,rgba(124,92,255,.18),transparent);
+    border-bottom:1px solid var(--border);
+    overflow:hidden;
+  }
+  header.hero h1{
+    font-size:2.6rem;
+    background:linear-gradient(90deg,#4f9dff,#7c5cff,#22c55e);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:14px;
+  }
+  header.hero p{color:var(--muted);max-width:760px;margin:0 auto 8px;font-size:1.1rem}
+  .badge{display:inline-block;margin-top:18px;padding:8px 18px;border:1px solid var(--border);
+    border-radius:999px;background:var(--bg2);color:var(--accent);font-size:.9rem}
+  /* ===== NAV ===== */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(13,17,23,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+    display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px;
+  }
+  nav a{
+    color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:10px;
+    font-size:.92rem;border:1px solid transparent;transition:.2s;white-space:nowrap;
+  }
+  nav a:hover{color:var(--text);background:var(--bg3);border-color:var(--border)}
+  /* ===== LAYOUT ===== */
+  main{max-width:1080px;margin:0 auto;padding:40px 20px}
+  section{margin-bottom:70px;scroll-margin-top:80px}
+  .sec-head{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+  .sec-num{
+    flex-shrink:0;width:54px;height:54px;border-radius:14px;
+    display:grid;place-items:center;font-weight:800;font-size:1.3rem;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+    box-shadow:var(--shadow);
+  }
+  .sec-head h2{font-size:1.9rem}
+  .sec-sub{color:var(--muted);margin:0 0 26px 70px;font-size:1rem}
+  h3{margin:34px 0 12px;font-size:1.35rem;color:var(--accent);
+     border-right:4px solid var(--accent);padding-right:12px}
+  h4{margin:22px 0 8px;font-size:1.12rem;color:var(--gold)}
+  p{margin-bottom:14px}
+  ul,ol{margin:0 14px 16px 0;padding-right:22px}
+  li{margin-bottom:9px}
+  .card{
+    background:linear-gradient(180deg,var(--card),var(--bg2));
+    border:1px solid var(--border);border-radius:16px;padding:26px 28px;margin:20px 0;
+    box-shadow:var(--shadow);
+  }
+  .term{
+    background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+    padding:16px 20px;margin:14px 0;border-right:4px solid var(--accent2);
+  }
+  .term b{color:#fff}
+  .abbr{
+    display:inline-block;background:rgba(245,179,1,.12);color:var(--gold);
+    border:1px solid rgba(245,179,1,.3);border-radius:8px;padding:2px 10px;
+    font-size:.85rem;margin:0 4px;font-weight:700;letter-spacing:.5px;
+  }
+  .tip{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.3);
+    border-right:4px solid var(--accent3);border-radius:12px;padding:16px 20px;margin:16px 0}
+  .warn{background:rgba(245,179,1,.07);border:1px solid rgba(245,179,1,.3);
+    border-right:4px solid var(--gold);border-radius:12px;padding:16px 20px;margin:16px 0}
+  /* ===== Q&A ===== */
+  .qa{border:1px solid var(--border);border-radius:12px;margin:12px 0;overflow:hidden;background:var(--bg2)}
+  .qa-q{padding:16px 20px;cursor:pointer;display:flex;justify-content:space-between;
+    align-items:center;gap:12px;font-weight:700;transition:.2s;user-select:none}
+  .qa-q:hover{background:var(--bg3)}
+  .qa-q .ico{flex-shrink:0;width:26px;height:26px;border-radius:50%;
+    background:var(--accent);color:#fff;display:grid;place-items:center;transition:.3s;font-size:1rem}
+  .qa.open .qa-q .ico{transform:rotate(45deg);background:var(--accent3)}
+  .qa-a{max-height:0;overflow:hidden;transition:max-height .4s ease;
+    background:var(--code);color:var(--text)}
+  .qa-a .inner{padding:4px 22px 20px}
+  .qa-a .inner p{color:var(--muted)}
+  .qbadge{font-size:.72rem;background:var(--bg3);border:1px solid var(--border);
+    border-radius:6px;padding:2px 8px;color:var(--muted)}
+  /* tables */
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem;
+    border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  th,td{border:1px solid var(--border);padding:12px 14px;text-align:right;vertical-align:top}
+  th{background:var(--bg3);color:var(--accent)}
+  tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700}
+  .big-o{background:rgba(79,157,255,.15);color:var(--accent);font-family:monospace}
+  footer{text-align:center;padding:40px 20px;color:var(--muted);border-top:1px solid var(--border)}
+  .progress{position:fixed;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent3));z-index:100;width:0}
+  .toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:30px}
+  .toc-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;
+    padding:18px;text-decoration:none;color:var(--text);transition:.2s;display:block}
+  .toc-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--shadow)}
+  .toc-card span{color:var(--accent);font-size:.8rem;font-weight:700}
+  .toc-card h5{font-size:1.05rem;margin:6px 0 4px}
+  .toc-card small{color:var(--muted)}
+  @media(max-width:600px){
+    header.hero h1{font-size:1.9rem}
+    .sec-head h2{font-size:1.4rem}
+    .sec-sub{margin-right:0}
+    main{padding:24px 14px}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hero">
+  <h1>الدليل الشامل للمقابلة التقنية</h1>
+  <p>مرجع كامل ومتكامل من الصفر حتى الاحتراف — معدّ خصيصاً للمبتدئين الذين يريدون اجتياز المقابلة بأعلى تقدير.</p>
+  <p>يحتوي على تعريفات دقيقة لكل مصطلح، شرح موسّع لكل اختصار، وأسئلة شائعة مع أجوبتها النموذجية.</p>
+  <div class="badge">★ 8 أقسام — شرح موسّع — أسئلة وأجوبة لكل قسم ★</div>
+  <div class="toc-grid">
+    <a class="toc-card" href="#oop"><span>القسم 1</span><h5>OOP</h5><small>البرمجة كائنية التوجّه</small></a>
+    <a class="toc-card" href="#ds"><span>القسم 2</span><h5>DS</h5><small>هياكل البيانات</small></a>
+    <a class="toc-card" href="#ps"><span>القسم 3</span><h5>Problem Solving</h5><small>حل المشكلات</small></a>
+    <a class="toc-card" href="#sd"><span>القسم 4</span><h5>System Design</h5><small>تصميم الأنظمة</small></a>
+    <a class="toc-card" href="#os"><span>القسم 5</span><h5>OS</h5><small>أنظمة التشغيل</small></a>
+    <a class="toc-card" href="#mcp"><span>القسم 6</span><h5>MCP Server</h5><small>خادم بروتوكول السياق</small></a>
+    <a class="toc-card" href="#vibe"><span>القسم 7</span><h5>Vibe Coding</h5><small>البرمجة بالإحساس</small></a>
+    <a class="toc-card" href="#prompt"><span>القسم 8</span><h5>Prompt Engineering</h5><small>هندسة التوجيهات</small></a>
+  </div>
+</header>
+
+<nav>
+  <a href="#oop">1. OOP</a>
+  <a href="#ds">2. DS</a>
+  <a href="#ps">3. Problem Solving</a>
+  <a href="#sd">4. System Design</a>
+  <a href="#os">5. OS</a>
+  <a href="#mcp">6. MCP Server</a>
+  <a href="#vibe">7. Vibe Coding</a>
+  <a href="#prompt">8. Prompt Engineering</a>
+</nav>
+
+<main>
+<!-- ============ SECTION 1: OOP ============ -->
+<section id="oop">
+  <div class="sec-head">
+    <div class="sec-num">1</div>
+    <h2>OOP — البرمجة كائنية التوجّه</h2>
+  </div>
+  <p class="sec-sub">
+    <span class="abbr">OOP = Object-Oriented Programming</span>
+    أي «البرمجة المُوجّهة للكائنات» أو «البرمجة كائنية التوجّه». وسُمّيت بذلك لأنها أسلوب في كتابة البرامج يقوم على فكرة «الكائن» (Object) كوحدة بناء أساسية بدلاً من مجرد دوال وإجراءات متفرقة.
+  </p>
+
+  <div class="card">
+    <h3>ما هي الـ OOP أصلاً؟ (التعريف الجوهري)</h3>
+    <p>
+      الـ OOP هي <b>نمط برمجي (Programming Paradigm)</b>، أي «طريقة تفكير» في تنظيم الكود. فكرتها الأساسية أنّ البرنامج يتكوّن من مجموعة من <b>الكائنات</b> التي يتفاعل بعضها مع بعض. كل كائن يجمع في داخله شيئين معاً:
+    </p>
+    <ul>
+      <li><b>البيانات (Attributes / Properties / State):</b> الصفات التي تصف الكائن. مثلاً سيارة لها: لون، سرعة، عدد أبواب.</li>
+      <li><b>السلوك (Methods / Behavior):</b> الأفعال التي يستطيع الكائن القيام بها. مثلاً السيارة: تتحرك، تتوقف، تطلق البوق.</li>
+    </ul>
+    <p>
+      الفكرة العبقرية أن نمذجة البرنامج تصبح قريبة من طريقة تفكير الإنسان عن العالم الحقيقي: العالم مليء بـ«أشياء» لكل منها صفات وأفعال. بدلاً من النمط القديم (البرمجة الإجرائية / Procedural) الذي يفصل البيانات عن الدوال، تجمعهما الـ OOP في وحدة واحدة منظمة.
+    </p>
+  </div>
+
+  <h3>المصطلحات الأساسية (احفظ معناها جيداً)</h3>
+
+  <div class="term"><b>Class (الصنف / القالب):</b> هو «المخطط» أو «القالب» الذي نُعرّف فيه شكل الكائن: ما هي صفاته وما هي أفعاله. الـ Class بحدّ ذاته ليس شيئاً ملموساً، بل وصف. مثاله الواقعي: «مخطط بناء منزل» — المخطط ليس منزلاً لكنه يصف كيف يُبنى المنزل.</div>
+
+  <div class="term"><b>Object (الكائن / النسخة):</b> هو «الشيء الحقيقي» الناتج عن الـ Class. عندما نأخذ القالب وننفّذه نحصل على كائن فعلي له قيم محددة. من مخطط المنزل الواحد يمكن بناء آلاف المنازل الحقيقية؛ كل منزل = Object، والمخطط = Class. عملية إنشاء كائن من صنف تُسمى <b>Instantiation (التجسيد)</b>، والكائن يُسمى أحياناً <b>Instance (نسخة)</b>.</div>
+
+  <div class="term"><b>Attribute / Field / Property (الخاصية):</b> متغيّر يخزّن صفة من صفات الكائن، مثل اللون أو الاسم أو العمر.</div>
+
+  <div class="term"><b>Method (الدالة/الإجراء التابع):</b> دالة معرّفة داخل الـ Class تمثّل سلوكاً يستطيع الكائن القيام به.</div>
+
+  <div class="term"><b>Constructor (الباني):</b> دالة خاصة تُستدعى تلقائياً لحظة إنشاء الكائن، ووظيفتها «تهيئة» الكائن وإعطاء قيم ابتدائية لصفاته.</div>
+
+  <h3>الركائز الأربع للـ OOP (The Four Pillars) — أهم سؤال في المقابلة</h3>
+  <p>هذه الأركان الأربعة هي قلب الموضوع، وغالباً يُسأل المبتدئ عنها مباشرة. احفظ كل واحدة بتعريفها ومثالها الواقعي وفائدتها.</p>
+
+  <h4>1) Encapsulation — التغليف / التكبيس</h4>
+  <p>
+    معناها «إخفاء التفاصيل الداخلية للكائن وحماية بياناته من العبث المباشر»، وعرض واجهة محدودة آمنة فقط للتعامل معه. أي نخفي «كيف يعمل الشيء داخلياً» ونُظهر فقط «ماذا يمكن أن يفعل».
+  </p>
+  <ul>
+    <li><b>مثال واقعي:</b> جهاز التلفاز — أنت تستخدم الريموت (الواجهة) دون أن تعرف الدوائر الكهربائية بداخله. لا تستطيع العبث بالداخل، فقط بالأزرار المسموح بها.</li>
+    <li><b>كيف تُطبَّق برمجياً:</b> بجعل الصفات <span class="abbr">private</span> (خاصة لا يصل إليها أحد من الخارج)، والوصول إليها عبر دوال محددة تُسمى <b>Getters</b> (للقراءة) و<b>Setters</b> (للتعديل المُتحكَّم به).</li>
+    <li><b>الفائدة:</b> أمان البيانات، تقليل الأخطاء، وإمكانية تغيير الداخل دون كسر بقية البرنامج.</li>
+  </ul>
+
+  <h4>2) Abstraction — التجريد</h4>
+  <p>
+    معناها «التركيز على الجوهري وإخفاء التعقيد غير الضروري». نُظهر للمستخدم «ما يفعله الشيء» ونُخفي «كيف يفعله».
+  </p>
+  <ul>
+    <li><b>مثال واقعي:</b> قيادة السيارة — تضغط دوّاسة الوقود فتتسارع، دون أن تحتاج لفهم عملية الاحتراق داخل المحرك. آلية المحرك «مُجرّدة» عنك.</li>
+    <li><b>الفرق عن التغليف:</b> التغليف يهتم بـ«إخفاء البيانات وحمايتها»، أما التجريد فيهتم بـ«إخفاء التعقيد وتبسيط الواجهة». هما متكاملان لكن ليسا نفس الشيء — وهذا سؤال شائع جداً.</li>
+    <li><b>كيف يُطبَّق:</b> عبر <b>Abstract Classes</b> (أصناف مجرّدة لا يمكن إنشاء كائن منها مباشرة) و<b>Interfaces</b> (واجهات تحدد «ما يجب فعله» دون «كيف»).</li>
+  </ul>
+
+  <h4>3) Inheritance — الوراثة</h4>
+  <p>
+    معناها أن «صنفاً جديداً يَرِث الصفات والسلوكيات من صنف موجود»، فيستفيد منها دون إعادة كتابتها، ويضيف عليها ما يخصّه.
+  </p>
+  <ul>
+    <li><b>المصطلحات:</b> الصنف الأصل يُسمى <b>Parent / Super / Base Class</b>، والصنف الوارث يُسمى <b>Child / Sub / Derived Class</b>.</li>
+    <li><b>مثال واقعي:</b> صنف عام «حيوان» له صفات (اسم، عمر) وسلوك (يأكل، ينام). صنف «كلب» يرث كل ذلك ويضيف سلوك «ينبح»، وصنف «قطة» يرث ويضيف «يموء».</li>
+    <li><b>الفائدة:</b> إعادة استخدام الكود (Reusability) وتقليل التكرار وتنظيم العلاقات المنطقية.</li>
+    <li><b>تنبيه:</b> العلاقة هنا تُسمى علاقة «is-a» (هو نوع من) — الكلب «هو» حيوان. قارنها بعلاقة «has-a» (يملك) في التكوين القادم.</li>
+  </ul>
+
+  <h4>4) Polymorphism — تعدّد الأشكال</h4>
+  <p>
+    الكلمة يونانية الأصل: Poly = متعدّد، Morph = شكل، أي «الشيء الواحد الذي يأخذ أشكالاً متعددة». معناها أن نفس الأمر/الدالة يتصرّف بطريقة مختلفة حسب الكائن الذي يستدعيه.
+  </p>
+  <ul>
+    <li><b>مثال واقعي:</b> الأمر «أصدر صوتاً» — القطة تموء، الكلب ينبح، البقرة تخور. نفس الطلب، استجابات مختلفة.</li>
+    <li><b>نوعان رئيسيان:</b>
+      <ul>
+        <li><b>Overriding (إعادة التعريف):</b> الصنف الابن يعيد كتابة دالة ورثها من الأب بطريقته الخاصة. (يحدث وقت التشغيل — Runtime).</li>
+        <li><b>Overloading (التحميل الزائد):</b> عدة دوال بنفس الاسم لكن بمدخلات (Parameters) مختلفة في النوع أو العدد. (يحدث وقت الترجمة — Compile-time).</li>
+      </ul>
+    </li>
+    <li><b>الفائدة:</b> مرونة هائلة وقابلية للتوسّع دون تعديل الكود القديم.</li>
+  </ul>
+
+  <h3>مفاهيم مكمّلة مهمة</h3>
+  <div class="term"><b>Composition (التكوين):</b> بناء كائن معقّد من كائنات أبسط — علاقة «has-a». مثال: السيارة «تملك» محركاً وعجلات. قاعدة شهيرة في المقابلات: «فضّل التكوين على الوراثة» (Favor Composition over Inheritance) لأنه أكثر مرونة.</div>
+  <div class="term"><b>Interface (الواجهة):</b> عقد يحدد مجموعة من الدوال التي يجب على أي صنف يطبّقها أن يوفّرها، دون تحديد كيفية تنفيذها.</div>
+  <div class="term"><b>Coupling & Cohesion:</b> <b>Coupling</b> = درجة اعتماد الأجزاء على بعضها (نريدها منخفضة/Loose). <b>Cohesion</b> = مدى تركيز الجزء الواحد على مهمة واحدة (نريدها عالية/High). الهدف: ترابط داخلي عالٍ واعتماد خارجي منخفض.</div>
+
+  <h3>مبادئ SOLID (للتميّز الإضافي)</h3>
+  <p><span class="abbr">SOLID</span> اختصار لخمسة مبادئ تصميم تجعل الكود نظيفاً وقابلاً للصيانة، وكل حرف يرمز لمبدأ:</p>
+  <ul>
+    <li><b>S — Single Responsibility:</b> لكل صنف مسؤولية واحدة فقط وسبب واحد للتغيير.</li>
+    <li><b>O — Open/Closed:</b> الكود مفتوح للإضافة، مغلق للتعديل (تضيف ميزات دون تعديل القديم).</li>
+    <li><b>L — Liskov Substitution:</b> يجب أن يحلّ الصنف الابن مكان الأب دون كسر البرنامج.</li>
+    <li><b>I — Interface Segregation:</b> واجهات صغيرة متخصصة أفضل من واجهة كبيرة عامة.</li>
+    <li><b>D — Dependency Inversion:</b> اعتمد على التجريدات (Interfaces) لا على التفاصيل الملموسة.</li>
+  </ul>
+
+  <h3>أسئلة وأجوبة شائعة في المقابلة</h3>
+
+  <div class="qa"><div class="qa-q"><span>ما الفرق بين الـ Class والـ Object؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>الـ Class قالب/مخطط نظري يصف الصفات والسلوكيات، ولا يحجز ذاكرة فعلية للقيم. الـ Object نسخة حقيقية مُنشأة من هذا القالب، لها قيم محددة وتحجز ذاكرة. مثال: «إنسان» Class، أما «أحمد بعمر 25» فهو Object.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما الفرق بين Encapsulation و Abstraction؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>التغليف (Encapsulation) يخفي البيانات ويحميها بجعلها خاصة، ويتحكم بالوصول إليها عبر Getters/Setters — همّه «الحماية والأمان». التجريد (Abstraction) يخفي التعقيد ويُظهر الواجهة الأساسية فقط — همّه «التبسيط». التغليف «كيف نخفي»، والتجريد «ماذا نُظهر».</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما الفرق بين Overloading و Overriding؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>Overloading: نفس اسم الدالة لكن بمدخلات مختلفة داخل نفس الصنف، ويُحدَّد وقت الترجمة (Compile-time). Overriding: الصنف الابن يعيد كتابة دالة ورثها من الأب بنفس التوقيع، ويُحدَّد وقت التشغيل (Runtime). الأول «تعدد إصدارات»، والثاني «تغيير سلوك موروث».</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>لماذا نفضّل Composition على Inheritance؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>لأن الوراثة تخلق ارتباطاً قوياً (Tight Coupling) بين الأب والابن؛ أي تغيير في الأب قد يكسر الأبناء. التكوين أكثر مرونة لأنه يبني الكائن من مكوّنات مستقلة يمكن استبدالها بسهولة، ويتجنب مشاكل سلاسل الوراثة المعقدة مثل «مشكلة الماسة» (Diamond Problem).</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما الفرق بين Abstract Class و Interface؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>الـ Abstract Class قد يحتوي دوالاً منفّذة ودوالاً مجرّدة معاً، ويمثّل علاقة «is-a» قوية، والصنف يرث واحداً فقط منه عادةً. الـ Interface يحدد فقط «ما يجب فعله» (عقد سلوكي) ويمكن للصنف تطبيق عدة واجهات معاً. نستخدم Abstract Class للقواسم المشتركة، وInterface للقدرات/السلوكيات.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما المقصود بـ «this»؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>«this» مرجع يشير إلى الكائن الحالي الذي تُنفَّذ عليه الدالة الآن. يُستخدم للتمييز بين صفة الكائن ومتغيّر محلي يحمل نفس الاسم، وللإشارة إلى «نفسي» داخل الصنف.</p></div></div></div>
+</section>
+<!-- ============ SECTION 2: DS ============ -->
+<section id="ds">
+  <div class="sec-head">
+    <div class="sec-num">2</div>
+    <h2>DS — هياكل البيانات</h2>
+  </div>
+  <p class="sec-sub">
+    <span class="abbr">DS = Data Structures</span>
+    أي «هياكل البيانات». سُمّيت كذلك لأنها «طرق منظّمة لتخزين البيانات وترتيبها في الذاكرة» بحيث يصبح الوصول إليها ومعالجتها سريعاً وكفؤاً. اختيار الهيكل المناسب هو نصف الحل لأي مشكلة برمجية.
+  </p>
+
+  <div class="card">
+    <h3>لماذا نهتم بهياكل البيانات؟</h3>
+    <p>
+      تخيّل مكتبة بآلاف الكتب. لو رُتّبت عشوائياً ستحتاج ساعات للعثور على كتاب؛ ولو رُتّبت أبجدياً وبفهرس ستجده في ثوانٍ. هياكل البيانات هي «طريقة الترتيب» داخل ذاكرة الحاسوب. الهيكل الصحيح يجعل برنامجك أسرع بآلاف المرّات ويستهلك ذاكرة أقل. لذلك يُسألون عنها دائماً مع تحليل «التعقيد».
+    </p>
+  </div>
+
+  <h3>Big-O Notation — تحليل التعقيد (مفهوم أساسي قبل أي شيء)</h3>
+  <p>
+    <span class="abbr">Big-O</span> هو «الرمز الكبير O»، طريقة رياضية لوصف <b>كفاءة الخوارزمية</b>: كم تكبر التكلفة (الوقت أو الذاكرة) كلما كبر حجم المدخلات (n). إنها لا تقيس الثواني الفعلية بل «معدّل النمو». من الأسرع للأبطأ:
+  </p>
+  <table>
+    <tr><th>التعقيد</th><th>الاسم</th><th>المعنى ببساطة</th></tr>
+    <tr><td><span class="pill big-o">O(1)</span></td><td>ثابت</td><td>الوقت ثابت مهما كبرت البيانات (الأفضل). مثل: الوصول لعنصر بالـ index.</td></tr>
+    <tr><td><span class="pill big-o">O(log n)</span></td><td>لوغاريتمي</td><td>سريع جداً؛ يتضاعف الحجم فيزيد العمل خطوة واحدة. مثل: البحث الثنائي.</td></tr>
+    <tr><td><span class="pill big-o">O(n)</span></td><td>خطي</td><td>العمل يتناسب طردياً مع الحجم. مثل: المرور على كل عنصر مرة.</td></tr>
+    <tr><td><span class="pill big-o">O(n log n)</span></td><td>خطي-لوغاريتمي</td><td>كفاءة جيدة للفرز. مثل: Merge Sort و Quick Sort.</td></tr>
+    <tr><td><span class="pill big-o">O(n²)</span></td><td>تربيعي</td><td>بطيء؛ حلقتان متداخلتان. مثل: Bubble Sort.</td></tr>
+    <tr><td><span class="pill big-o">O(2ⁿ)</span></td><td>أُسّي</td><td>بطيء جداً وينفجر بسرعة. مثل: الحلول العمياء للمسائل المعقدة.</td></tr>
+  </table>
+  <div class="tip"><b>قاعدة ذهبية للمقابلة:</b> دائماً اذكر تعقيد <b>الوقت (Time)</b> و<b>المساحة (Space)</b> لأي حل تقترحه. الممتحن يحب أن يسمع: «هذا الحل O(n) زمنياً و O(1) مكانياً».</div>
+
+  <h3>الهياكل الأساسية — تعريف كل واحد ومتى نستخدمه</h3>
+
+  <h4>1) Array — المصفوفة</h4>
+  <p>مجموعة عناصر من نفس النوع مخزّنة في مواقع ذاكرة متتالية، ويُوصل لكل عنصر عبر رقم موقعه (Index) الذي يبدأ من صفر.</p>
+  <ul>
+    <li><b>القوة:</b> الوصول لأي عنصر بالـ index سريع جداً <span class="pill big-o">O(1)</span>.</li>
+    <li><b>الضعف:</b> الإضافة أو الحذف في المنتصف بطيء <span class="pill big-o">O(n)</span> لأنه يتطلب إزاحة العناصر، وحجمها ثابت غالباً.</li>
+  </ul>
+
+  <h4>2) Linked List — القائمة المتصلة</h4>
+  <p>سلسلة من «عُقد» (Nodes)، كل عقدة تحمل قيمة + مؤشّراً (Pointer) إلى العقدة التالية. العناصر ليست متتالية في الذاكرة بل مرتبطة عبر المؤشرات.</p>
+  <ul>
+    <li><b>القوة:</b> الإضافة والحذف من البداية سريع <span class="pill big-o">O(1)</span>، وحجمها مرن.</li>
+    <li><b>الضعف:</b> لا وصول مباشر؛ للوصول لعنصر يجب المرور من البداية <span class="pill big-o">O(n)</span>، وتستهلك ذاكرة إضافية للمؤشرات.</li>
+    <li><b>أنواعها:</b> أحادية الاتجاه (Singly)، ثنائية الاتجاه (Doubly)، دائرية (Circular).</li>
+  </ul>
+
+  <h4>3) Stack — المكدّس</h4>
+  <p>هيكل يتبع مبدأ <span class="abbr">LIFO = Last In, First Out</span> «آخر داخل أول خارج». تخيّل كومة أطباق: تضع وتأخذ من الأعلى فقط.</p>
+  <ul>
+    <li><b>العمليات:</b> Push (إضافة للأعلى)، Pop (إزالة من الأعلى)، Peek (رؤية القمة).</li>
+    <li><b>استخداماته:</b> زر «التراجع» Undo، تتبّع استدعاءات الدوال (Call Stack)، فحص تطابق الأقواس.</li>
+  </ul>
+
+  <h4>4) Queue — الطابور</h4>
+  <p>هيكل يتبع مبدأ <span class="abbr">FIFO = First In, First Out</span> «أول داخل أول خارج». تماماً مثل طابور الناس: من يصل أولاً يُخدَم أولاً.</p>
+  <ul>
+    <li><b>العمليات:</b> Enqueue (إضافة للنهاية)، Dequeue (إزالة من البداية).</li>
+    <li><b>استخداماته:</b> جدولة المهام، طوابير الطباعة، معالجة الطلبات بالترتيب. ومنه أنواع: Circular Queue و Priority Queue (طابور الأولوية).</li>
+  </ul>
+
+  <h4>5) Hash Table / Hash Map — جدول التجزئة</h4>
+  <p>هيكل يخزّن البيانات كأزواج «مفتاح-قيمة» (Key-Value)، ويستخدم «دالة تجزئة» (Hash Function) تحوّل المفتاح إلى موقع تخزين مباشر.</p>
+  <ul>
+    <li><b>القوة:</b> البحث والإضافة والحذف بمتوسط <span class="pill big-o">O(1)</span> — سريع جداً.</li>
+    <li><b>التحدي:</b> «التصادم» (Collision) عندما يعطي مفتاحان نفس الموقع، ويُعالَج بطرق مثل Chaining أو Open Addressing.</li>
+    <li><b>استخداماته:</b> القواميس، الفهرسة، إزالة التكرارات، عدّ التكرارات.</li>
+  </ul>
+
+  <h4>6) Tree — الشجرة</h4>
+  <p>هيكل هرمي يتكوّن من عُقد مرتبطة، تبدأ من عقدة «جذر» (Root)، وكل عقدة لها «أبناء» (Children). لا يحتوي على دورات.</p>
+  <ul>
+    <li><b>مصطلحاتها:</b> Root (الجذر)، Node (عقدة)، Leaf (ورقة = عقدة بلا أبناء)، Parent/Child، Height (الارتفاع)، Depth (العمق).</li>
+    <li><b>Binary Tree:</b> كل عقدة لها ابنان كحد أقصى.</li>
+    <li><b>Binary Search Tree (BST):</b> شجرة منظمة بحيث القيم الأصغر يساراً والأكبر يميناً، فيصبح البحث <span class="pill big-o">O(log n)</span>.</li>
+    <li><b>استخداماتها:</b> أنظمة الملفات، قواعد البيانات (B-Trees)، الفهارس، شجرة القرار.</li>
+  </ul>
+
+  <h4>7) Heap — الكومة</h4>
+  <p>شجرة خاصة تحافظ على ترتيب معيّن: في <b>Max-Heap</b> الأب دائماً أكبر من أبنائه، وفي <b>Min-Heap</b> الأب أصغر. تُستخدم لإيجاد أكبر/أصغر عنصر بسرعة.</p>
+  <ul><li><b>استخداماتها:</b> طابور الأولوية (Priority Queue)، خوارزمية Heap Sort، خوارزميات أقصر مسار مثل Dijkstra.</li></ul>
+
+  <h4>8) Graph — الرسم البياني / المخطط</h4>
+  <p>مجموعة من «العُقد» (Vertices) متصلة بـ«حواف» (Edges)، تمثّل علاقات بين الأشياء. قد تكون موجّهة (Directed) أو غير موجّهة، وموزونة (Weighted) أو لا.</p>
+  <ul>
+    <li><b>استخداماتها:</b> الخرائط والمسارات، الشبكات الاجتماعية (الأصدقاء)، شبكات الكمبيوتر.</li>
+    <li><b>طرق تمثيلها:</b> Adjacency Matrix (مصفوفة الجوار) أو Adjacency List (قائمة الجوار).</li>
+    <li><b>طرق التنقّل فيها:</b> <span class="abbr">BFS = Breadth-First Search</span> (بحث بالعرض، طبقة طبقة) و<span class="abbr">DFS = Depth-First Search</span> (بحث بالعمق، فرعاً فرعاً).</li>
+  </ul>
+
+  <h3>جدول مقارنة سريع للتعقيد</h3>
+  <table>
+    <tr><th>الهيكل</th><th>الوصول</th><th>البحث</th><th>الإضافة</th><th>الحذف</th></tr>
+    <tr><td>Array</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(n)</td></tr>
+    <tr><td>Linked List</td><td>O(n)</td><td>O(n)</td><td>O(1)</td><td>O(1)</td></tr>
+    <tr><td>Stack / Queue</td><td>O(n)</td><td>O(n)</td><td>O(1)</td><td>O(1)</td></tr>
+    <tr><td>Hash Table</td><td>—</td><td>O(1)*</td><td>O(1)*</td><td>O(1)*</td></tr>
+    <tr><td>BST (متوازنة)</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+  </table>
+  <small style="color:var(--muted)">* متوسط الحالة؛ في أسوأ حالة قد تصبح O(n).</small>
+
+  <h3>أسئلة وأجوبة شائعة</h3>
+
+  <div class="qa"><div class="qa-q"><span>ما الفرق بين Array و Linked List؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>المصفوفة تخزّن العناصر في ذاكرة متتالية وتعطي وصولاً مباشراً سريعاً O(1) لكن إضافتها/حذفها في الوسط بطيء. القائمة المتصلة تخزّن عُقداً مرتبطة بمؤشرات، فإضافتها/حذفها سريع O(1) لكن الوصول لعنصر بطيء O(n) لأنه يتطلب المرور عليها. اختر المصفوفة عند كثرة القراءة، والقائمة عند كثرة الإضافة/الحذف.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما الفرق بين Stack و Queue؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>الـ Stack يعمل بمبدأ LIFO (آخر داخل أول خارج)، تُضيف وتُزيل من نفس الطرف (القمة). الـ Queue يعمل بمبدأ FIFO (أول داخل أول خارج)، تُضيف من النهاية وتُزيل من البداية. الستاك مثل كومة أطباق، والكيو مثل طابور انتظار.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>كيف يعمل الـ Hash Table ولماذا هو سريع؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>يستخدم دالة تجزئة (Hash Function) تحوّل المفتاح إلى رقم يحدد موقع التخزين مباشرة، فلا يحتاج للبحث عنصراً عنصراً، مما يجعله بمتوسط O(1). تحدّيه الأساسي هو «التصادم» حين يعطي مفتاحان نفس الموقع، ويُعالَج بالتسلسل (Chaining) أو العنونة المفتوحة (Open Addressing).</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما الفرق بين BFS و DFS؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>BFS (بحث بالعرض) يستكشف الرسم طبقة طبقة باستخدام Queue، ومناسب لإيجاد أقصر مسار في رسم غير موزون. DFS (بحث بالعمق) يغوص في فرع حتى نهايته ثم يرجع، باستخدام Stack أو الاستدعاء الذاتي (Recursion)، ومناسب لاكتشاف المسارات والدورات.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>متى تستخدم Tree بدل Hash Table؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>الـ Hash Table أسرع للبحث المباشر O(1) لكنه لا يحفظ ترتيباً. الـ Tree (خاصة BST المتوازنة) أبطأ قليلاً O(log n) لكنه يحافظ على العناصر مرتبة، مما يتيح البحث عن نطاق (Range) وإيجاد الأصغر/الأكبر والترتيب التصاعدي بسهولة. اختر الشجرة عندما يهمك الترتيب.</p></div></div></div>
+</section>
+<!-- ============ SECTION 3: Problem Solving ============ -->
+<section id="ps">
+  <div class="sec-head">
+    <div class="sec-num">3</div>
+    <h2>Problem Solving — حل المشكلات</h2>
+  </div>
+  <p class="sec-sub">
+    «حل المشكلات» هو فنّ تحويل مشكلة غامضة إلى خطوات منطقية واضحة تقود إلى حل صحيح وكفؤ. في المقابلة، الممتحن لا يهتم فقط بالإجابة النهائية، بل بـ«طريقة تفكيرك» وكيف تصل إليها.
+  </p>
+
+  <div class="card">
+    <h3>القاعدة الأهم: تكلّم بصوت عالٍ!</h3>
+    <p>
+      أكبر خطأ يرتكبه المبتدئ هو الصمت والتفكير في رأسه. الممتحن يريد أن «يسمع» تفكيرك. تحدّث عن كل خطوة: ماذا فهمت، ما الذي تجربه، ولماذا. حتى لو لم تصل للحل الكامل، فإن إظهار منهجية تفكير منظمة قد يجتاز بك المقابلة. <b>التواصل أهم من الكمال.</b>
+    </p>
+  </div>
+
+  <h3>إطار العمل المنهجي لحل أي مشكلة (احفظ هذه الخطوات)</h3>
+  <p>يُعرف هذا الإطار أحياناً باسم <b>UMPIRE</b> أو ببساطة الخطوات التالية. اتبعها بالترتيب أمام الممتحن:</p>
+
+  <h4>الخطوة 1: Understand — افهم المشكلة جيداً</h4>
+  <ul>
+    <li>أعد صياغة المشكلة بكلماتك للتأكد من فهمك.</li>
+    <li>اسأل أسئلة توضيحية: ما نوع المدخلات؟ ما حجمها؟ هل هناك قيم سالبة أو فارغة؟ ماذا أُرجع لو لم يوجد حل؟</li>
+    <li>حدّد <b>الحالات الحدّية (Edge Cases)</b>: مدخل فارغ، عنصر واحد، قيم مكررة، أرقام ضخمة.</li>
+  </ul>
+
+  <h4>الخطوة 2: Examples — اصنع أمثلة</h4>
+  <ul>
+    <li>خذ مثالاً صغيراً واحسب النتيجة المتوقعة يدوياً.</li>
+    <li>أضف مثالاً لحالة حدّية. هذا يكشف لك سوء فهم مبكراً ويُظهر للممتحن دقتك.</li>
+  </ul>
+
+  <h4>الخطوة 3: Plan / Approach — ضع الخطة</h4>
+  <ul>
+    <li>فكّر في الحل «العادي البسيط» (Brute Force) أولاً ولو كان بطيئاً — يثبت أنك تفهم.</li>
+    <li>ثم اسأل: هل يمكن تحسينه؟ ما الهيكل أو النمط المناسب؟</li>
+    <li>اكتب الخطة كخطوات (Pseudocode) قبل الكود الفعلي.</li>
+  </ul>
+
+  <h4>الخطوة 4: Implement — نفّذ الحل</h4>
+  <ul><li>اكتب الحل بهدوء وبأسماء متغيرات واضحة، مع التعليق على الأجزاء المهمة شفهياً.</li></ul>
+
+  <h4>الخطوة 5: Test — اختبر</h4>
+  <ul><li>مرّر أمثلتك على الحل خطوة بخطوة (Trace)، خصوصاً الحالات الحدّية، وأصلح أي خطأ.</li></ul>
+
+  <h4>الخطوة 6: Evaluate / Optimize — قيّم وحسّن</h4>
+  <ul><li>اذكر تعقيد الوقت والمساحة، وناقش هل يمكن تحسينه أكثر، وما المفاضلات (Trade-offs).</li></ul>
+
+  <h3>أنماط حل المشكلات الشهيرة (Patterns) — كنزك الحقيقي</h3>
+  <p>معظم أسئلة المقابلات تتبع أنماطاً متكررة. إذا عرفت النمط، عرفت الحل. إليك أهمها:</p>
+
+  <div class="term"><b>Two Pointers (المؤشّران):</b> استخدام مؤشّرين يتحركان في المصفوفة (من الطرفين أو بسرعات مختلفة) لتقليل التعقيد. مثالي للمصفوفات المرتبة وإيجاد الأزواج.</div>
+  <div class="term"><b>Sliding Window (النافذة المنزلقة):</b> نافذة متحركة على المصفوفة/النص لإيجاد أطول/أقصر مقطع يحقق شرطاً. مثالي لمسائل «أطول سلسلة فرعية».</div>
+  <div class="term"><b>Hashing (التجزئة):</b> استخدام Hash Map لتخزين ما رأيناه، مما يقلل البحث من O(n) إلى O(1). مثالي لإيجاد المكررات أو المتمّمات.</div>
+  <div class="term"><b>Recursion (الاستدعاء الذاتي):</b> الدالة تستدعي نفسها لحلّ نسخة أصغر من المشكلة حتى تصل لحالة أساسية (Base Case) توقف التكرار.</div>
+  <div class="term"><b>Divide & Conquer (فرّق تَسُد):</b> تقسيم المشكلة لأجزاء أصغر، حلّ كل جزء، ثم دمج النتائج. أساس Merge Sort والبحث الثنائي.</div>
+  <div class="term"><b>Dynamic Programming (البرمجة الديناميكية):</b> حلّ المشكلات المعقدة بتقسيمها لمشكلات فرعية متداخلة، وتخزين نتائجها لتجنّب إعادة الحساب (Memoization). مثالي لمسائل التحسين والعدّ.</div>
+  <div class="term"><b>Greedy (الجشع):</b> اتخاذ القرار الأفضل محلياً في كل خطوة على أمل الوصول للحل الأمثل عالمياً. سريع لكنه لا يصلح لكل المسائل.</div>
+  <div class="term"><b>Backtracking (التراجع):</b> تجربة كل الاحتمالات والتراجع فوراً عند الوصول لطريق مسدود. مثالي للألغاز مثل Sudoku والتباديل.</div>
+  <div class="term"><b>Binary Search (البحث الثنائي):</b> تنصيف مجال البحث في كل خطوة للوصول للهدف بسرعة O(log n). يتطلب بيانات مرتبة.</div>
+
+  <h3>أسئلة وأجوبة شائعة</h3>
+
+  <div class="qa"><div class="qa-q"><span>ماذا تفعل أول ما تتلقى سؤالاً صعباً لا تعرف حله؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>لا أصمت ولا أتجمّد. أبدأ بإعادة صياغة المشكلة وطرح أسئلة توضيحية، ثم أصنع مثالاً صغيراً وأحلّه يدوياً لأفهم النمط. بعدها أقترح حلاً بسيطاً (Brute Force) ولو كان بطيئاً، ثم أناقش كيف يمكن تحسينه. المهم إظهار منهجية تفكير منظمة والتواصل المستمر مع الممتحن.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما الفرق بين Recursion و Iteration؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>Recursion هي أن تستدعي الدالة نفسها لحلّ نسخة أصغر حتى حالة أساسية توقفها، وهي أنيقة للمشكلات الشجرية لكنها تستهلك ذاكرة Stack وقد تسبب Stack Overflow. Iteration تستخدم حلقات (loops) وهي عادةً أكفأ في الذاكرة. أي مشكلة تكرارية يمكن تحويلها لحلقة والعكس.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما هي البرمجة الديناميكية ومتى تستخدمها؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>هي تقنية لحل المشكلات التي تتكون من مشكلات فرعية متداخلة ومتكررة. نحلّ كل مشكلة فرعية مرة واحدة ونخزّن نتيجتها (Memoization أو جدول) لإعادة استخدامها بدل حسابها مراراً. نستخدمها عند توفّر شرطين: «بنية فرعية مثلى» و«مشكلات فرعية متداخلة»، مثل سلسلة فيبوناتشي ومسائل الحقيبة (Knapsack).</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما الفرق بين Greedy و Dynamic Programming؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>الـ Greedy يتخذ القرار الأفضل محلياً في كل خطوة دون مراجعة، فهو أسرع لكنه لا يضمن الحل الأمثل دائماً. الـ DP يستكشف كل الاحتمالات بذكاء ويخزّن النتائج، فيضمن الحل الأمثل لكنه أبطأ وأكثر استهلاكاً للذاكرة. نستخدم Greedy حين تثبت أن الاختيار المحلي يقود للأمثل، وإلا نلجأ لـ DP.</p></div></div></div>
+</section>
+<!-- ============ SECTION 4: System Design ============ -->
+<section id="sd">
+  <div class="sec-head">
+    <div class="sec-num">4</div>
+    <h2>System Design — تصميم الأنظمة</h2>
+  </div>
+  <p class="sec-sub">
+    «تصميم الأنظمة» هو فنّ تخطيط بنية البرنامج: كيف تتعاون مكوّناته معاً لتحقيق هدف بكفاءة وقابلية للصيانة والتوسّع. ولأن ممتحنك ذكر تحديداً «تصميم تطبيق Terminal بسيط دون تعقيد»، خصّصنا له جزءاً كاملاً عملياً.
+  </p>
+
+  <div class="card">
+    <h3>ما المقصود بتصميم النظام؟</h3>
+    <p>
+      عندما يُطلب منك بناء برنامج، السؤال ليس فقط «هل يعمل؟» بل «هل هو منظّم؟ هل يسهل تطويره وإصلاحه؟ هل أجزاؤه واضحة المسؤوليات؟». تصميم النظام يجيب عن: ما هي المكوّنات؟ كيف تتواصل؟ أين تُخزّن البيانات؟ كيف نتعامل مع الأخطاء؟ الهدف هو الوضوح والبساطة وقابلية التوسّع، لا التعقيد.
+    </p>
+  </div>
+
+  <h3>المبادئ العامة لأي تصميم جيد</h3>
+  <div class="term"><b>Separation of Concerns (فصل الاهتمامات):</b> كل جزء من البرنامج يهتم بمهمة واحدة. لا تخلط منطق العرض مع منطق البيانات مع منطق المعالجة.</div>
+  <div class="term"><b>Modularity (التجزئة لوحدات):</b> تقسيم البرنامج لوحدات (Modules) مستقلة قابلة لإعادة الاستخدام والاختبار بسهولة.</div>
+  <div class="term"><b>Single Source of Truth:</b> تخزين كل معلومة في مكان واحد فقط لتفادي التضارب.</div>
+  <div class="term"><b>Scalability (قابلية التوسّع):</b> قدرة النظام على التعامل مع نمو الاستخدام. نوعان: <b>عمودي (Vertical)</b> بترقية جهاز واحد، و<b>أفقي (Horizontal)</b> بإضافة أجهزة أكثر.</div>
+  <div class="term"><b>Maintainability (قابلية الصيانة):</b> سهولة فهم الكود وتعديله وإصلاح أخطائه لاحقاً.</div>
+  <div class="term"><b>Reliability & Fault Tolerance:</b> أن يستمر النظام بالعمل بشكل صحيح حتى عند حدوث أخطاء أو أعطال جزئية.</div>
+
+  <h3>أنماط معمارية شائعة (تعريف مبسّط)</h3>
+  <div class="term"><b>Layered Architecture (المعمارية الطبقية):</b> تقسيم البرنامج لطبقات: العرض (Presentation) → المنطق (Business Logic) → البيانات (Data). كل طبقة تتحدث فقط مع الطبقة المجاورة.</div>
+  <div class="term"><b>MVC = Model-View-Controller:</b> نمط يفصل البيانات (Model) عن واجهة العرض (View) عن منطق التحكم (Controller).</div>
+  <div class="term"><b>Client-Server:</b> العميل (Client) يطلب خدمة، والخادم (Server) يلبّيها. أساس معظم تطبيقات الويب.</div>
+  <div class="term"><b>Monolith مقابل Microservices:</b> الـ Monolith تطبيق واحد ضخم متكامل (بسيط للبداية). الـ Microservices تطبيق مقسّم لخدمات صغيرة مستقلة (مرن للأنظمة الكبيرة).</div>
+
+  <div class="card" style="border-color:var(--accent3)">
+    <h3>🎯 تصميم تطبيق Terminal بسيط (خطوة بخطوة) — هذا ما سيركّز عليه ممتحنك</h3>
+    <p>
+      تطبيق Terminal (أو CLI = Command-Line Interface، أي «واجهة سطر الأوامر») هو برنامج يتفاعل معه المستخدم عبر كتابة أوامر نصية وقراءة النتائج كنص، دون واجهة رسومية. مثل: Git, npm, أو أداة To-Do بسيطة. إليك كيف تصممه باحترافية وبساطة.
+    </p>
+
+    <h4>المكوّنات الأساسية (الطبقات)</h4>
+    <ul>
+      <li><b>1. طبقة الإدخال (Input / CLI Parser):</b> مسؤولة عن قراءة ما يكتبه المستخدم وتحليله (Parsing) إلى أمر + خيارات (Arguments & Flags). مثلاً: <code>add "مهمة" --priority high</code> يُفكَّك إلى أمر «add» وقيمة ووسم.</li>
+      <li><b>2. طبقة الأوامر (Command Layer / Dispatcher):</b> تأخذ الأمر المُحلَّل وتوجّهه للوظيفة المناسبة. تستخدم غالباً نمط <b>Command Pattern</b> حيث كل أمر = كائن مستقل له دالة تنفيذ.</li>
+      <li><b>3. طبقة المنطق (Business Logic / Core):</b> قلب التطبيق الذي يحتوي القواعد الفعلية (إضافة مهمة، حذفها، تعليمها كمنجزة). يجب أن تكون مستقلة تماماً عن طريقة الإدخال والإخراج.</li>
+      <li><b>4. طبقة البيانات (Storage / Persistence):</b> أين نحفظ البيانات؟ في تطبيق بسيط: ملف نصي أو JSON أو قاعدة بيانات صغيرة مثل SQLite. نعزلها خلف واجهة (Repository) لنستطيع تغيير طريقة التخزين لاحقاً دون لمس بقية الكود.</li>
+      <li><b>5. طبقة الإخراج (Output / Renderer):</b> تنسيق النتائج وعرضها بشكل مقروء (جداول، ألوان، رسائل نجاح/خطأ).</li>
+    </ul>
+
+    <h4>مسار البيانات (Flow) في تطبيق Terminal</h4>
+    <p>المستخدم يكتب أمراً ← <b>Parser</b> يحلّله ← <b>Dispatcher</b> يوجّهه ← <b>Logic</b> ينفّذ العملية ← <b>Storage</b> يحفظ/يجلب ← <b>Renderer</b> يعرض النتيجة. هذا الفصل يجعل التطبيق نظيفاً وسهل التوسّع.</p>
+
+    <h4>أمور لا تنساها في تصميم الـ CLI</h4>
+    <ul>
+      <li><b>معالجة الأخطاء (Error Handling):</b> ماذا يحدث لو أدخل المستخدم أمراً خاطئاً؟ يجب رسالة واضحة لا انهيار.</li>
+      <li><b>أمر المساعدة (Help / Usage):</b> دائماً وفّر <code>--help</code> يشرح الأوامر المتاحة.</li>
+      <li><b>أكواد الخروج (Exit Codes):</b> 0 للنجاح، رقم غير صفري للفشل (مهم للأتمتة والـ scripts).</li>
+      <li><b>التحقق من المدخلات (Validation):</b> تأكّد من صحة القيم قبل تنفيذ العملية.</li>
+      <li><b>قابلية التوسّع:</b> صمّم بحيث إضافة أمر جديد لا تتطلب تعديل الأوامر القديمة (مبدأ Open/Closed).</li>
+    </ul>
+  </div>
+
+  <h3>أسئلة وأجوبة شائعة</h3>
+
+  <div class="qa"><div class="qa-q"><span>كيف تبدأ تصميم تطبيق Terminal بسيط (مثل To-Do)؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>أبدأ بتحديد المتطلبات والأوامر المطلوبة (add, list, delete, done). ثم أقسّم التطبيق لطبقات: طبقة تحليل الأوامر (Parser)، طبقة توجيه الأوامر (Dispatcher)، طبقة المنطق الأساسي، طبقة التخزين (ملف JSON مثلاً)، وطبقة العرض. أعزل المنطق عن الإدخال/الإخراج ليسهل اختباره، وأضيف معالجة أخطاء وأمر help. هكذا يصبح التطبيق بسيطاً لكنه منظّم وقابل للتوسّع.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>أين تخزّن بيانات تطبيق الترمنال؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>حسب الحاجة: للبيانات البسيطة ملف نصي أو JSON يكفي وهو الأسهل. إذا كثرت البيانات وأردنا استعلامات منظمة أستخدم قاعدة بيانات خفيفة مثل SQLite. المهم أن أعزل التخزين خلف واجهة (Repository Pattern) بحيث أستطيع تبديل طريقة التخزين مستقبلاً دون تعديل بقية الكود.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما الفرق بين Vertical و Horizontal Scaling؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>التوسّع العمودي (Vertical) يعني تقوية جهاز واحد (ذاكرة ومعالج أكبر)، وهو بسيط لكن له سقف ونقطة فشل واحدة. التوسّع الأفقي (Horizontal) يعني إضافة أجهزة أكثر تتقاسم الحمل، وهو أكثر مرونة وموثوقية لكنه أعقد ويحتاج موازن أحمال (Load Balancer).</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>لماذا نفصل المنطق (Logic) عن واجهة المستخدم؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>لأن فصل الاهتمامات يجعل الكود أنظف وأسهل اختباراً وتطويراً. إذا كان المنطق مستقلاً عن الواجهة، أستطيع اختباره وحده، وأستطيع تغيير الواجهة (من Terminal إلى Web مثلاً) دون إعادة كتابة المنطق الأساسي. هذا يقلل الترابط (Coupling) ويزيد قابلية إعادة الاستخدام.</p></div></div></div>
+</section>
+<!-- ============ SECTION 5: OS ============ -->
+<section id="os">
+  <div class="sec-head">
+    <div class="sec-num">5</div>
+    <h2>OS — أنظمة التشغيل</h2>
+  </div>
+  <p class="sec-sub">
+    <span class="abbr">OS = Operating System</span>
+    أي «نظام التشغيل». سُمّي كذلك لأنه «النظام» الذي «يُشغّل» الحاسوب ويديره. هو الوسيط بين العتاد (Hardware) والبرامج (Software)، ويتحكم بكل موارد الجهاز. أمثلته: Windows, Linux, macOS, Android.
+  </p>
+
+  <div class="card">
+    <h3>ما وظيفة نظام التشغيل؟</h3>
+    <p>
+      تخيّل أن العتاد (المعالج، الذاكرة، القرص) موارد ثمينة محدودة، وعشرات البرامج تريد استخدامها في آن واحد. نظام التشغيل هو «المدير» الذي يوزّع هذه الموارد بعدل وكفاءة، ويمنع البرامج من التضارب أو إفساد بعضها. وظائفه الأساسية: إدارة العمليات، إدارة الذاكرة، إدارة الملفات، إدارة الأجهزة، والأمان.
+    </p>
+  </div>
+
+  <h3>المفاهيم الأساسية (تعريفات دقيقة)</h3>
+
+  <div class="term"><b>Process (العملية):</b> برنامج «قيد التنفيذ» فعلياً. عندما تشغّل تطبيقاً يتحوّل من ملف خامل على القرص إلى «عملية» نشطة في الذاكرة لها مواردها الخاصة المعزولة عن غيرها.</div>
+
+  <div class="term"><b>Thread (الخيط/المسار):</b> أصغر وحدة تنفيذ داخل العملية. العملية الواحدة قد تحتوي عدة خيوط تعمل بالتوازي وتتشارك ذاكرتها. مثال: متصفح يحمّل صورة في خيط ويستجيب لنقراتك في خيط آخر.</div>
+
+  <div class="term"><b>الفرق بين Process و Thread:</b> العمليات معزولة تماماً ولا تتشارك الذاكرة (آمنة لكن ثقيلة)، بينما الخيوط تتشارك ذاكرة عمليتها (سريعة وخفيفة لكنها تحتاج تزامناً حذراً). إنشاء عملية مكلف، وإنشاء خيط رخيص.</div>
+
+  <div class="term"><b>Concurrency مقابل Parallelism:</b> <b>Concurrency (التزامن)</b> = إدارة عدة مهام تتقدم بالتناوب (قد على معالج واحد بالتبديل السريع). <b>Parallelism (التوازي)</b> = تنفيذ عدة مهام فعلياً في نفس اللحظة على عدة أنوية. التزامن «إدارة الكثير»، التوازي «فعل الكثير معاً».</div>
+
+  <h3>إدارة العمليات والجدولة</h3>
+  <div class="term"><b>CPU Scheduling (جدولة المعالج):</b> آلية يقرر بها النظام أي عملية تأخذ المعالج ومتى. خوارزمياتها: FCFS (الأول يأتي أولاً يُخدَم)، SJF (الأقصر أولاً)، Round Robin (شريحة زمنية لكل عملية بالتناوب)، Priority Scheduling (حسب الأولوية).</div>
+  <div class="term"><b>Context Switch (تبديل السياق):</b> حين يحفظ المعالج حالة العملية الحالية ويحمّل حالة عملية أخرى ليبدّل بينها. مفيد للتزامن لكنه مكلف لأنه يستهلك وقتاً دون عمل مفيد.</div>
+  <div class="term"><b>حالات العملية (Process States):</b> New (جديدة)، Ready (جاهزة تنتظر المعالج)، Running (تعمل الآن)، Waiting/Blocked (تنتظر مورداً)، Terminated (انتهت).</div>
+
+  <h3>التزامن والمشاكل الشائعة (مهم جداً)</h3>
+  <div class="term"><b>Race Condition (حالة التسابق):</b> خطأ يحدث عندما يصل عدة خيوط لبيانات مشتركة في نفس الوقت، فتعتمد النتيجة على «من سبق»، مما يسبب نتائج غير متوقعة وفاسدة.</div>
+  <div class="term"><b>Critical Section (المنطقة الحرجة):</b> الجزء من الكود الذي يصل لمورد مشترك، ويجب أن يدخله خيط واحد فقط في كل مرة.</div>
+  <div class="term"><b>Mutex & Lock (القفل):</b> أداة تضمن أن خيطاً واحداً فقط يدخل المنطقة الحرجة (Mutual Exclusion = إقصاء متبادل)، فتمنع التسابق.</div>
+  <div class="term"><b>Semaphore (الإشارة):</b> عدّاد يتحكم بكم خيطاً يمكنه الوصول لمورد محدود في آن واحد. الـ Mutex حالة خاصة منه بقيمة واحد.</div>
+  <div class="term"><b>Deadlock (الجمود/الإقفال المتبادل):</b> موقف يتجمّد فيه خيطان كلٌّ ينتظر مورداً يحتجزه الآخر، فلا يتقدم أحد إلى الأبد. شروطه الأربعة: الإقصاء المتبادل، الاحتجاز والانتظار، عدم السحب القسري، الانتظار الدائري. كسر أي شرط يمنعه.</div>
+
+  <h3>إدارة الذاكرة</h3>
+  <div class="term"><b>Virtual Memory (الذاكرة الافتراضية):</b> خدعة ذكية تجعل كل عملية تظن أن لديها ذاكرة كبيرة متصلة خاصة بها، بينما النظام يدير ذلك فعلياً ويستخدم القرص كامتداد للذاكرة عند الحاجة.</div>
+  <div class="term"><b>Paging (التقسيم لصفحات):</b> تقسيم الذاكرة لقطع ثابتة الحجم تُسمى «صفحات» (Pages)، مما يسهّل إدارتها ويمنع التجزئة.</div>
+  <div class="term"><b>Stack مقابل Heap (في الذاكرة):</b> الـ <b>Stack</b> منطقة سريعة منظمة تلقائياً تخزّن المتغيرات المحلية واستدعاءات الدوال (LIFO). الـ <b>Heap</b> منطقة مرنة للتخصيص الديناميكي يديرها المبرمج/جامع القمامة، أبطأ لكنها أكبر وأكثر مرونة.</div>
+  <div class="term"><b>Fragmentation (التجزئة):</b> تبعثر الذاكرة الحرة لقطع صغيرة غير متصلة يصعب استغلالها. نوعان: داخلية وخارجية.</div>
+
+  <h3>مفاهيم إضافية مهمة</h3>
+  <div class="term"><b>Kernel (النواة):</b> قلب نظام التشغيل الذي يعمل بأعلى صلاحية ويتحكم مباشرةً بالعتاد ويدير الموارد.</div>
+  <div class="term"><b>System Call (نداء النظام):</b> الطريقة التي يطلب بها البرنامج خدمة من النواة (كقراءة ملف أو فتح اتصال)، إذ لا يستطيع البرنامج الوصول للعتاد مباشرة.</div>
+  <div class="term"><b>User Mode مقابل Kernel Mode:</b> وضعان للحماية. البرامج العادية تعمل في User Mode بصلاحيات محدودة، والعمليات الحساسة تعمل في Kernel Mode بصلاحية كاملة، حمايةً للنظام.</div>
+  <div class="term"><b>Interrupt (المقاطعة):</b> إشارة من العتاد أو البرنامج تخبر المعالج بأن حدثاً مهماً وقع يحتاج انتباهاً فورياً (كضغطة مفتاح)، فيوقف عمله الحالي مؤقتاً ليعالجه.</div>
+
+  <h3>أسئلة وأجوبة شائعة</h3>
+
+  <div class="qa"><div class="qa-q"><span>ما الفرق بين Process و Thread؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>العملية (Process) برنامج قيد التنفيذ له ذاكرته الخاصة المعزولة، وإنشاؤها مكلف. الخيط (Thread) وحدة تنفيذ أصغر داخل العملية، والخيوط تتشارك ذاكرة عمليتها مما يجعلها خفيفة وسريعة لكنها تحتاج تزامناً لتجنب التسابق. باختصار: العمليات معزولة وآمنة وثقيلة، والخيوط مشتركة وخفيفة لكنها أخطر.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما هو الـ Deadlock وكيف نتجنبه؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>الـ Deadlock هو تجمّد عمليتين كلٌّ تنتظر مورداً يحتجزه الآخر فلا يتقدم أحد. يحدث عند توفّر أربعة شروط معاً: الإقصاء المتبادل، الاحتجاز والانتظار، عدم السحب القسري، والانتظار الدائري. نتجنبه بكسر أحد هذه الشروط، مثل فرض ترتيب موحّد لطلب الموارد، أو استخدام مهلة زمنية (timeout) تتنازل عن المورد.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما الفرق بين Concurrency و Parallelism؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>التزامن (Concurrency) هو إدارة عدة مهام تتقدم بالتناوب، وقد يحدث على معالج واحد بتبديل سريع بينها فيبدو أنها معاً. التوازي (Parallelism) هو تنفيذ عدة مهام فعلياً في نفس اللحظة على عدة أنوية. التزامن يتعلق بـ«هيكلة» المهام، والتوازي بـ«تنفيذها» فعلياً في وقت واحد.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما هي الذاكرة الافتراضية ولماذا نحتاجها؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>الذاكرة الافتراضية تقنية تعطي كل عملية وهماً بأن لديها مساحة ذاكرة كبيرة متصلة وخاصة، بينما النظام يربط ذلك فعلياً بالذاكرة الحقيقية ويستخدم القرص عند امتلائها. نحتاجها لعزل العمليات عن بعضها (أمان)، ولتشغيل برامج أكبر من الذاكرة الفعلية، ولتبسيط إدارة الذاكرة.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما الفرق بين Mutex و Semaphore؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>الـ Mutex قفل يسمح لخيط واحد فقط بالدخول للمنطقة الحرجة في كل مرة (ملكية حصرية، من يقفل هو من يفتح). الـ Semaphore عدّاد يسمح لعدد محدد من الخيوط بالوصول لمورد في آن واحد. الـ Mutex هو حالة خاصة من السيمافور بقيمة واحد.</p></div></div></div>
+</section>
+<!-- ============ SECTION 6: MCP Server ============ -->
+<section id="mcp">
+  <div class="sec-head">
+    <div class="sec-num">6</div>
+    <h2>MCP Server — خادم بروتوكول سياق النموذج</h2>
+  </div>
+  <p class="sec-sub">
+    <span class="abbr">MCP = Model Context Protocol</span>
+    أي «بروتوكول سياق النموذج». سُمّي كذلك لأنه «بروتوكول» (مجموعة قواعد متفق عليها للتواصل) يوصّل «السياق» (Context: بيانات وأدوات) إلى «النموذج» (Model: نموذج الذكاء الاصطناعي اللغوي). هو معيار مفتوح أطلقته شركة Anthropic لربط نماذج الذكاء الاصطناعي بالعالم الخارجي بطريقة موحّدة.
+  </p>
+
+  <div class="card">
+    <h3>ما المشكلة التي يحلّها MCP؟ (الفكرة الجوهرية)</h3>
+    <p>
+      نموذج الذكاء الاصطناعي وحده «معزول»: يعرف فقط ما دُرّب عليه، ولا يستطيع قراءة ملفاتك أو الاستعلام من قاعدة بياناتك أو إرسال بريد. لجعله مفيداً نحتاج ربطه بأدوات وبيانات خارجية. المشكلة أن لدينا عدداً كبيراً من النماذج (M) وعدداً كبيراً من الأدوات (N)، وربط كل نموذج بكل أداة يدوياً يعني <b>M × N</b> من التكاملات المعقدة.
+    </p>
+    <p>
+      جاء MCP ليحوّل هذه الفوضى إلى <b>M + N</b>: تبني الأداة مرة واحدة كـ«خادم MCP»، وأي نموذج يدعم MCP يستطيع استخدامها فوراً. تماماً مثل منفذ <b>USB-C</b> الموحّد: بدل كابل مختلف لكل جهاز، معيار واحد يصل كل شيء. لهذا يُقال إن MCP هو «USB-C الخاص بالذكاء الاصطناعي».
+    </p>
+  </div>
+
+  <h3>المعمارية: الأدوار الثلاثة (Host – Client – Server)</h3>
+  <p>يقوم MCP على نمط معماري شبكي معروف بثلاثة أدوار واضحة المسؤوليات:</p>
+
+  <div class="term"><b>Host (المُضيف):</b> التطبيق الذي يستخدمه الإنسان ويحتوي نموذج الذكاء الاصطناعي بداخله، مثل Claude Desktop أو محرر Cursor. هو من يدير الجلسة، ويطلب موافقة المستخدم، ويقرر متى يُستدعى مورد خارجي.</div>
+  <div class="term"><b>Client (العميل):</b> وسيط برمجي يعيش داخل الـ Host، ولكل خادم خارجي عميل خاص به. مهمته إدارة الاتصال وتبادل الرسائل بين الـ Host والـ Server (علاقة واحد لواحد لكل خادم).</div>
+  <div class="term"><b>Server (الخادم):</b> البرنامج المستقل الذي «يكشف» (يعرض) القدرات الخارجية: الأدوات والبيانات. مثال: خادم GitHub يكشف أدوات لإنشاء issue، وخادم PostgreSQL يكشف أداة لتشغيل استعلام SQL.</div>
+
+  <h3>القدرات الثلاث التي يعرضها الخادم (Primitives) — قلب الموضوع</h3>
+  <p>الخادم يقدّم ثلاثة أنواع أساسية من القدرات، كل واحدة يُطلقها طرف مختلف:</p>
+
+  <div class="term"><b>1) Tools (الأدوات):</b> دوال يستطيع النموذج <b>استدعاؤها لينفّذ فعلاً</b> أو يجلب بيانات حيّة، مثل تشغيل استعلام، إنشاء تذكرة، إرسال بريد. يُطلقها النموذج (Model-triggered). لكل أداة وصف لمدخلاتها بصيغة JSON Schema ليعرف النموذج كيف يستدعيها بشكل صحيح.</div>
+  <div class="term"><b>2) Resources (الموارد):</b> بيانات <b>للقراءة فقط</b> يحقنها النموذج كسياق، مثل محتوى ملف، سجل قاعدة بيانات، أو وثيقة API. كل مورد له عنوان (URI). النموذج يقرأها ولا يعدّلها. يطلبها التطبيق (Application-triggered).</div>
+  <div class="term"><b>3) Prompts (التوجيهات الجاهزة):</b> قوالب توجيهات وسير عمل (Workflows) جاهزة ومعرّفة مسبقاً يقدّمها الخادم، تُعرض للمستخدم كأوامر سريعة مثل <code>/summarize</code>. يطلقها المستخدم (User-triggered).</div>
+
+  <div class="tip"><b>قدرتان إضافيتان من العميل للخادم:</b> <b>Sampling</b> (الخادم يطلب من الـ Host تشغيل النموذج للحصول على إكمال، مما يتيح حلقات وكيلة)، و<b>Elicitation</b> (الخادم يطلب مدخلاً منظّماً من المستخدم عبر واجهة).</div>
+
+  <h3>كيف يتواصلون؟ (آلية العمل)</h3>
+  <ul>
+    <li><b>لغة التواصل:</b> يستخدم MCP بروتوكول <span class="abbr">JSON-RPC 2.0</span> — معيار لتبادل الرسائل بصيغة JSON بنمط «طلب-استجابة».</li>
+    <li><b>المصافحة (Handshake):</b> عند البدء، يتبادل العميل والخادم معلومات عن الإصدارات والقدرات المدعومة للتأكد من التوافق.</li>
+    <li><b>الاكتشاف (Discovery):</b> يسأل العميل الخادم «ما الأدوات/الموارد/التوجيهات المتاحة؟» عبر طلبات مثل <code>tools/list</code> و<code>resources/list</code>، فيردّ الخادم بقائمة منظمة.</li>
+    <li><b>الاستدعاء (Invocation):</b> يقرر النموذج استخدام أداة فيُرسل <code>tools/call</code> باسمها ومدخلاتها، ينفّذها الخادم ويعيد نتيجة منظمة.</li>
+    <li><b>النقل (Transport):</b> يدعم خوادم محلية (على جهازك عبر stdio) وخوادم بعيدة (عبر الشبكة).</li>
+  </ul>
+
+  <h3>مثال توضيحي كامل للسير</h3>
+  <p>
+    تطلب من محرّر Cursor «اجلب آخر تصميم من Figma ونفّذه في الكود». يُشغّل Cursor (الـ Host) خادم Figma MCP وعميلاً مقابلاً له. يتلقى النموذج قائمة الأدوات المتاحة. يقرر استدعاء أداة لجلب الملف بمعرّفه. يحوّل الخادم ذلك لطلب API نحو Figma، ينتظر الرد، ينسّقه، ويعيده للنموذج. الآن وبالسياق الكامل، يبدأ النموذج بتوليد الكود المناسب.
+  </p>
+
+  <h3>الأمان (نقطة يحب الممتحن سماعها)</h3>
+  <ul>
+    <li><b>موافقة المستخدم:</b> يوصي MCP بأن يطلب الـ Host موافقة المستخدم قبل تنفيذ الأدوات الحساسة، خاصة التي تكتب أو تحذف.</li>
+    <li><b>أقل صلاحية (Least Privilege):</b> امنح الخادم أقل الصلاحيات اللازمة فقط.</li>
+    <li><b>العزل (Sandboxing):</b> تشغيل الخوادم في بيئات معزولة يحدّ من الضرر المحتمل.</li>
+    <li><b>حقن التوجيهات (Prompt Injection):</b> خطر أن تحتوي بيانات خارجية على تعليمات خبيثة تخدع النموذج، ويُدافَع عنه بالتحقق والمراجعة وتسجيل العمليات (Audit Logs).</li>
+  </ul>
+
+  <h3>أسئلة وأجوبة شائعة</h3>
+
+  <div class="qa"><div class="qa-q"><span>ما هو MCP ولماذا ظهر؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>MCP هو بروتوكول مفتوح من Anthropic يوحّد طريقة ربط نماذج الذكاء الاصطناعي بالأدوات والبيانات الخارجية. ظهر ليحلّ مشكلة تكاملات M×N، حيث كان كل نموذج يحتاج ربطاً مخصصاً لكل أداة. مع MCP تبني الأداة مرة كخادم، وأي نموذج متوافق يستخدمها، فتتحول المشكلة إلى M+N. يُشبَّه بمنفذ USB-C الموحّد للذكاء الاصطناعي.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما الفرق بين Host و Client و Server في MCP؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>الـ Host هو التطبيق الذي يستخدمه الإنسان ويحتضن النموذج (مثل Claude Desktop)، ويدير الجلسة والموافقات. الـ Client وسيط داخل الـ Host يدير الاتصال مع خادم واحد (علاقة واحد لواحد). الـ Server برنامج مستقل يكشف القدرات الخارجية (أدوات وبيانات). الـ Host قد يتصل بعدة خوادم بالتوازي، لكل منها عميله الخاص.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما الفرق بين Tools و Resources و Prompts؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>الـ Tools دوال ينفّذ بها النموذج أفعالاً أو يجلب بيانات حيّة، يطلقها النموذج. الـ Resources بيانات للقراءة فقط تُحقن كسياق (ملفات، سجلات)، يطلبها التطبيق ولا يعدّلها النموذج. الـ Prompts قوالب توجيهات جاهزة قابلة لإعادة الاستخدام، يطلقها المستخدم كأوامر سريعة. باختصار: Tools = أفعال، Resources = قراءة، Prompts = قوالب.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما الفرق بين MCP و API عادي؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>الـ API نقطة وصول ثابتة تحتاج تكاملاً مخصصاً لكل نموذج. الـ MCP طبقة صديقة للذكاء الاصطناعي تتيح «الاكتشاف» (يعرف النموذج ما المتاح وكيف يستخدمه) وتعمل عبر أي نموذج متوافق بدون إعادة بناء. باختصار: الـ API يعطي وصولاً، والـ MCP يساعد النموذج على فهم ما هو متاح وكيف يستعمله، ببناء واحد يعمل في كل مكان.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما البروتوكول الذي يستخدمه MCP للتواصل؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>يستخدم JSON-RPC 2.0 لتبادل الرسائل بنمط طلب-استجابة. تبدأ الجلسة بمصافحة لتبادل الإصدارات والقدرات، ثم اكتشاف القدرات المتاحة عبر طلبات list، ثم استدعائها عبر call. ويدعم النقل المحلي (stdio) والبعيد (عبر الشبكة).</p></div></div></div>
+</section>
+<!-- ============ SECTION 7: Vibe Coding ============ -->
+<section id="vibe">
+  <div class="sec-head">
+    <div class="sec-num">7</div>
+    <h2>Vibe Coding — البرمجة بالإحساس / بالوصف</h2>
+  </div>
+  <p class="sec-sub">
+    «Vibe Coding» مصطلح حديث (صاغه الباحث أندريه كارباثي عام 2025) يعني «البرمجة بالإحساس»: أن تبني برمجياتٍ بوصف ما تريده بلغتك الطبيعية للذكاء الاصطناعي، فيكتب هو الكود، بينما تركّز أنت على «الفكرة والنتيجة» (الـ Vibe) أكثر من تفاصيل بناء الجملة (Syntax).
+  </p>
+
+  <div class="card">
+    <h3>ما هي Vibe Coding بالضبط؟</h3>
+    <p>
+      في الأسلوب التقليدي، يكتب المبرمج كل سطر يدوياً. في الـ Vibe Coding، يصبح المبرمج «موجِّهاً» (Director): يصف الهدف بالعامية للنموذج (مثل ChatGPT أو Cursor أو Claude)، فيُولّد النموذج الكود، ثم يجرّبه المبرمج، ويصف ما يريد تعديله، وهكذا في دورة حوارية سريعة. الفكرة الجوهرية: «تستسلم لتدفق الأفكار وتتحاور مع الذكاء الاصطناعي بدل الانشغال بالتفاصيل الدقيقة».
+    </p>
+    <p>
+      في صيغتها الأنقى، قد لا يقرأ المبرمج الكود المُولَّد بالكامل، بل يحكم على النتيجة: «هل يعمل كما أريد؟». هذا يسرّع بناء النماذج الأولية (Prototypes) بشكل مذهل.
+    </p>
+  </div>
+
+  <h3>المفاهيم والمصطلحات المرتبطة</h3>
+  <div class="term"><b>Prompt (التوجيه):</b> الوصف النصّي الذي تعطيه للنموذج. جودة الـ Prompt تحدّد جودة الكود الناتج — لذا ترتبط Vibe Coding ارتباطاً وثيقاً بهندسة التوجيهات (القسم القادم).</div>
+  <div class="term"><b>Iteration (التكرار/التحسين التدريجي):</b> دورة «صف ← جرّب ← صحّح ← صف من جديد». لا تتوقع الكمال من المحاولة الأولى، بل تحسّن النتيجة تدريجياً بالحوار.</div>
+  <div class="term"><b>AI Pair Programming (البرمجة الزوجية مع الذكاء):</b> النموذج يصبح «زميلك» الذي يكتب ويقترح، وأنت تراجع وتوجّه. أدوات مثل GitHub Copilot وCursor مبنية على هذا.</div>
+  <div class="term"><b>Prototyping (بناء النماذج الأولية):</b> إنشاء نسخة مبدئية سريعة من الفكرة لاختبارها. Vibe Coding ممتازة هنا لأنها تختصر الوقت بشكل هائل.</div>
+  <div class="term"><b>Human-in-the-loop (الإنسان في الحلقة):</b> مبدأ بقاء الإنسان مشرفاً يراجع ويقرّر، لأن النموذج قد يخطئ. المبرمج يبقى المسؤول النهائي عن الجودة.</div>
+
+  <h3>الإيجابيات (متى تتألق Vibe Coding)</h3>
+  <ul>
+    <li><b>سرعة هائلة:</b> تبني فكرة في دقائق بدل ساعات، مثالية للنماذج الأولية والـ Hackathons.</li>
+    <li><b>خفض حاجز الدخول:</b> تتيح لغير المتخصصين بناء أدوات بسيطة بوصفها فقط.</li>
+    <li><b>التركيز على المشكلة:</b> تنشغل بـ«ماذا أريد بناءه ولماذا» بدل تفاصيل اللغة.</li>
+    <li><b>استكشاف الأفكار:</b> تجرّب عدة حلول بسرعة قبل الالتزام بواحد.</li>
+  </ul>
+
+  <h3>المخاطر والقيود (يجب أن تذكرها لتبدو ناضجاً)</h3>
+  <div class="warn">
+    <ul>
+      <li><b>جودة وأمان الكود:</b> قد يولّد النموذج كوداً يعمل ظاهرياً لكنه يحوي ثغرات أمنية أو أخطاء خفية.</li>
+      <li><b>«الدَّين التقني» (Technical Debt):</b> كود سريع غير منظم قد يصبح كابوساً للصيانة لاحقاً.</li>
+      <li><b>الاعتماد المفرط:</b> قد يضعف فهمك الأساسي إن لم تفهم ما يكتبه النموذج.</li>
+      <li><b>الهلوسة (Hallucination):</b> قد يخترع النموذج دوالاً أو مكتبات غير موجودة.</li>
+      <li><b>غير مناسبة للأنظمة الحرجة:</b> الأنظمة المعقدة والحساسة تحتاج مراجعة بشرية صارمة وفهماً عميقاً، لا مجرد «إحساس».</li>
+    </ul>
+  </div>
+
+  <div class="tip"><b>الموقف الناضج للمقابلة:</b> «Vibe Coding أداة قوية لتسريع النماذج الأولية والمهام البسيطة، لكنني لا أثق بالكود المُولَّد عمياءً؛ أراجعه، أختبره، وأفهمه قبل اعتماده، خاصة في الأنظمة الإنتاجية الحساسة. الذكاء الاصطناعي يضاعف إنتاجيتي، لكن المسؤولية الهندسية تبقى عليّ.»</div>
+
+  <h3>أسئلة وأجوبة شائعة</h3>
+
+  <div class="qa"><div class="qa-q"><span>ما هي Vibe Coding؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>هي أسلوب برمجة تصف فيه ما تريده بلغتك الطبيعية لنموذج ذكاء اصطناعي فيولّد الكود، وتركّز أنت على الفكرة والنتيجة بدل تفاصيل بناء الجملة. صاغ المصطلح أندريه كارباثي عام 2025. تقوم على دورة حوارية: تصف، تجرّب، تصحّح، وتكرّر، وهي ممتازة لبناء النماذج الأولية بسرعة.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما إيجابيات وسلبيات Vibe Coding؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>إيجابياتها: سرعة كبيرة، خفض حاجز الدخول، والتركيز على المشكلة لا التفاصيل. سلبياتها: قد ينتج كود به ثغرات أمنية أو دَين تقني، خطر الاعتماد المفرط وضعف الفهم، واحتمال هلوسة النموذج. لذا تصلح للنماذج الأولية والمهام البسيطة، وتحتاج مراجعة بشرية صارمة في الأنظمة الحساسة.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>هل تثق بالكود الذي يولّده الذكاء الاصطناعي؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>أستفيد منه بقوة لكني لا أثق به عمياءً. أتعامل معه كمسوّدة من زميل خبير: أراجعها، أختبرها، وأفهم منطقها قبل اعتمادها. خاصة في الكود الإنتاجي، أتحقق من الأمان والأداء والحالات الحدّية. مبدأ «الإنسان في الحلقة» أساسي: الذكاء الاصطناعي يساعد، لكن المسؤولية النهائية عن الجودة تبقى على المهندس.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>متى تتجنب Vibe Coding؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>أتجنّب الاعتماد الكامل عليها في الأنظمة الحرجة والحساسة (مالية، طبية، أمنية)، وفي الأنظمة المعقدة كبيرة الحجم التي تتطلب فهماً معمارياً عميقاً وصيانة طويلة الأمد. في هذه الحالات تكون السرعة على حساب الموثوقية، وأفضّل البناء المدروس مع استخدام الذكاء الاصطناعي كمساعد لا كبديل عن الفهم.</p></div></div></div>
+</section>
+<!-- ============ SECTION 8: Prompt Engineering ============ -->
+<section id="prompt">
+  <div class="sec-head">
+    <div class="sec-num">8</div>
+    <h2>Prompt Engineering — هندسة التوجيهات</h2>
+  </div>
+  <p class="sec-sub">
+    «هندسة التوجيهات» هي فنّ وعلم صياغة التعليمات (Prompts) المُعطاة لنماذج الذكاء الاصطناعي اللغوية، بحيث نحصل على أفضل وأدقّ النتائج. هذا القسم مصمَّم كـ«دورة كاملة» تجعلك محترفاً.
+  </p>
+
+  <div class="card">
+    <h3>لماذا هي مهارة حقيقية؟</h3>
+    <p>
+      النموذج اللغوي (<span class="abbr">LLM = Large Language Model</span> أي «النموذج اللغوي الكبير») قوي جداً، لكنه «يتنبأ بالكلمة التالية» بناءً على ما تعطيه. فإن كان طلبك غامضاً، ستكون إجابته غامضة (مبدأ Garbage In, Garbage Out — مدخل رديء = مخرج رديء). هندسة التوجيهات هي تعلّم «كيف تتحدث مع النموذج» لتوجيه قدرته الهائلة نحو ما تريده بدقة.
+    </p>
+  </div>
+
+  <h3>المكوّنات الأساسية لأي توجيه احترافي (Anatomy of a Prompt)</h3>
+  <p>التوجيه القوي عادةً يجمع هذه العناصر:</p>
+  <div class="term"><b>1) Role / Persona (الدور):</b> تحديد «من» يجب أن يتقمّصه النموذج. مثل: «تصرّف كخبير أمن سيبراني». يوجّه أسلوبه وعمق إجابته.</div>
+  <div class="term"><b>2) Task / Instruction (المهمة):</b> ما المطلوب بالضبط، بفعل واضح: لخّص، ترجم، حلّل، اكتب.</div>
+  <div class="term"><b>3) Context (السياق):</b> المعلومات الخلفية التي يحتاجها لفهم الطلب جيداً.</div>
+  <div class="term"><b>4) Input Data (البيانات):</b> النص أو المعطيات التي يعمل عليها.</div>
+  <div class="term"><b>5) Constraints (القيود):</b> الحدود مثل: «في 100 كلمة»، «بلغة بسيطة»، «تجنّب المصطلحات».</div>
+  <div class="term"><b>6) Output Format (صيغة المخرَج):</b> كيف تريد الإجابة: نقاط، جدول، JSON، فقرة.</div>
+  <div class="term"><b>7) Examples (الأمثلة):</b> نماذج توضّح الشكل المطلوب (تقنية Few-Shot القادمة).</div>
+
+  <h3>التقنيات الأساسية (هذه هي «الدورة») — احفظ كل واحدة</h3>
+
+  <h4>1) Zero-Shot Prompting (التوجيه دون أمثلة)</h4>
+  <p>تطلب المهمة مباشرة دون إعطاء أي مثال، معتمداً على معرفة النموذج المسبقة. مناسب للمهام البسيطة الواضحة. «Shot» تعني «مثال»، و«Zero-Shot» أي «صفر أمثلة».</p>
+
+  <h4>2) Few-Shot Prompting (التوجيه بأمثلة قليلة)</h4>
+  <p>تعطي النموذج عدة أمثلة (Input → Output) قبل طلبك الفعلي، فيتعلّم النمط المطلوب ويقلّده. ممتاز عندما تريد صيغة أو أسلوباً محدداً. «One-Shot» يعني مثالاً واحداً.</p>
+
+  <h4>3) Chain-of-Thought — CoT (سلسلة التفكير)</h4>
+  <p>تطلب من النموذج أن «يفكّر خطوة بخطوة» قبل إعطاء الجواب. عبارة سحرية مثل «فكّر خطوة بخطوة» تحسّن دقّته بشكل كبير في المسائل المنطقية والرياضية، لأنها تجبره على تفكيك المشكلة بدل القفز للنتيجة.</p>
+
+  <h4>4) Role Prompting (التوجيه بالدور)</h4>
+  <p>تمنح النموذج شخصية أو خبرة محددة لرفع جودة وملاءمة الإجابة، مثل: «أنت معلّم رياضيات صبور تشرح لطفل».</p>
+
+  <h4>5) Self-Consistency (الاتساق الذاتي)</h4>
+  <p>تطلب من النموذج توليد عدة حلول مستقلة لنفس المشكلة ثم اختيار الأكثر تكراراً/اتفاقاً بينها، مما يرفع الدقة في المسائل المعقدة.</p>
+
+  <h4>6) RAG — Retrieval-Augmented Generation (التوليد المعزَّز بالاسترجاع)</h4>
+  <p>تقنية تجلب معلومات حديثة وموثوقة من مصدر خارجي (قاعدة معرفة) وتحقنها في التوجيه، فيجيب النموذج بناءً على بيانات محدّثة بدل الاعتماد على ذاكرته فقط. تقلّل الهلوسة بشكل كبير.</p>
+
+  <h4>7) Prompt Chaining (تسلسل التوجيهات)</h4>
+  <p>تقسيم مهمة كبيرة لخطوات متسلسلة، حيث مخرَج كل خطوة يصبح مدخل التالية. مثل: لخّص → ترجم الملخّص → حوّله لنقاط. يحسّن التحكم في المهام المعقدة.</p>
+
+  <h3>أفضل الممارسات (Best Practices) — قواعد المحترفين</h3>
+  <ul>
+    <li><b>كن محدداً وواضحاً:</b> الغموض عدوّ الجودة. حدّد بدقة ما تريد، الكمّ، والصيغة.</li>
+    <li><b>أعطِ سياقاً كافياً:</b> كلما فهم النموذج الخلفية، تحسّنت إجابته.</li>
+    <li><b>استخدم الأمثلة:</b> «أرِه» الشكل المطلوب لا تكتفِ بـ«إخباره».</li>
+    <li><b>حدّد صيغة المخرَج:</b> اطلب جدولاً أو JSON أو نقاطاً صراحةً.</li>
+    <li><b>قسّم المهام المعقدة:</b> خطوة خطوة أفضل من طلب ضخم واحد.</li>
+    <li><b>أعطِ تعليمات إيجابية:</b> قل «افعل كذا» بدل «لا تفعل كذا» قدر الإمكان.</li>
+    <li><b>كرّر وحسّن (Iterate):</b> التوجيه الأول نادراً ما يكون مثالياً؛ نقّحه بناءً على النتيجة.</li>
+    <li><b>اضبط حرارة النموذج (Temperature):</b> قيمة منخفضة = إجابات دقيقة ثابتة؛ قيمة عالية = إجابات أكثر إبداعاً وتنوعاً.</li>
+  </ul>
+
+  <h3>مصطلحات مهمة يجب أن تعرفها</h3>
+  <div class="term"><b>Token (الرمز/الوحدة):</b> الوحدة التي يقسّم بها النموذج النص (كلمة أو جزء كلمة). النماذج لها حدّ أقصى من الـ Tokens يُسمى «نافذة السياق» (Context Window).</div>
+  <div class="term"><b>Context Window (نافذة السياق):</b> أقصى كمية نص يستطيع النموذج «تذكّرها» في المحادثة الواحدة. تجاوزها يجعله ينسى البداية.</div>
+  <div class="term"><b>Temperature (الحرارة):</b> معامل يتحكم بعشوائية/إبداع الإجابة. قريبة من 0 = حتمية ودقيقة، أعلى = متنوعة وخلّاقة.</div>
+  <div class="term"><b>Hallucination (الهلوسة):</b> أن يختلق النموذج معلومات تبدو واثقة لكنها خاطئة. هندسة التوجيه الجيدة وRAG تقلّلانها.</div>
+  <div class="term"><b>System Prompt (توجيه النظام):</b> تعليمات عُليا تُحدِّد سلوك النموذج العام طوال المحادثة، تعلو على رسائل المستخدم.</div>
+  <div class="term"><b>Prompt Injection (حقن التوجيه):</b> هجوم يدسّ فيه المهاجم تعليمات خبيثة داخل المدخلات لخداع النموذج وتجاوز قيوده.</div>
+
+  <h3>قالب توجيه احترافي جاهز (طبّقه)</h3>
+  <div class="card" style="border-color:var(--gold)">
+    <p><b>الدور:</b> «تصرّف كـ[خبير في المجال]».<br>
+    <b>المهمة:</b> «مهمتك أن [فعل واضح: تلخّص/تحلّل/تكتب]».<br>
+    <b>السياق:</b> «الخلفية: [معلومات مهمة]».<br>
+    <b>المدخل:</b> «النص/البيانات: [...]».<br>
+    <b>القيود:</b> «التزم بـ: [طول، لغة، أسلوب]».<br>
+    <b>الصيغة:</b> «قدّم الإجابة على شكل [جدول/نقاط/JSON]».<br>
+    <b>التفكير:</b> «فكّر خطوة بخطوة قبل الإجابة».</p>
+  </div>
+
+  <h3>أسئلة وأجوبة شائعة</h3>
+
+  <div class="qa"><div class="qa-q"><span>ما هي هندسة التوجيهات ولماذا تهم؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>هي فن وعلم صياغة التعليمات لنماذج الذكاء الاصطناعي للحصول على أفضل النتائج. تهم لأن النموذج يتنبأ بناءً على مدخلاتك؛ توجيه غامض يعطي إجابة غامضة. التوجيه الجيد يحدّد الدور والمهمة والسياق والقيود وصيغة المخرَج، فيحوّل قدرة النموذج العامة إلى إجابة دقيقة ومفيدة لما تريده تحديداً.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما الفرق بين Zero-Shot و Few-Shot؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>Zero-Shot: تطلب المهمة مباشرة دون أمثلة، معتمداً على معرفة النموذج، ومناسب للمهام البسيطة. Few-Shot: تعطي عدة أمثلة (مدخل ← مخرج) قبل طلبك فيتعلم النمط ويقلّده، ومناسب عندما تريد صيغة أو أسلوباً محدداً. الفرق: عدد الأمثلة المُعطاة (صفر مقابل قليل).</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما هي تقنية Chain-of-Thought؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>هي أن تطلب من النموذج أن يفكّر «خطوة بخطوة» ويُظهر استدلاله قبل الجواب النهائي. تحسّن الدقة بشكل كبير في المسائل المنطقية والرياضية، لأنها تجبر النموذج على تفكيك المشكلة لخطوات متسلسلة بدل القفز مباشرةً إلى نتيجة قد تكون خاطئة.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما هو RAG وكيف يقلّل الهلوسة؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>RAG (التوليد المعزّز بالاسترجاع) تقنية تجلب معلومات ذات صلة من مصدر خارجي موثوق ومحدّث وتحقنها في التوجيه قبل أن يجيب النموذج. هذا يجعله يعتمد على بيانات حقيقية حاضرة أمامه بدل الاعتماد على ذاكرته المحدودة، مما يقلّل اختلاق المعلومات (الهلوسة) ويرفع الدقة، خاصة في المجالات المتخصصة والمتغيرة.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما المقصود بـ Temperature؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>معامل يضبط درجة عشوائية وإبداع إجابة النموذج. قيمة منخفضة قرب الصفر تجعل الإجابات حتمية ودقيقة ومتكررة، مناسبة للمهام الواقعية والبرمجية. قيمة عالية تجعلها أكثر تنوعاً وإبداعاً، مناسبة للكتابة الإبداعية والعصف الذهني، لكنها أقل دقة.</p></div></div></div>
+
+  <div class="qa"><div class="qa-q"><span>ما هو Prompt Injection وكيف نحمي منه؟</span><span class="ico">+</span></div>
+    <div class="qa-a"><div class="inner"><p>هو هجوم يدسّ المهاجم فيه تعليمات خبيثة داخل المدخلات لخداع النموذج وتجاوز قيوده أو تسريب بيانات. نحمي منه بفصل تعليمات النظام عن مدخلات المستخدم بوضوح، والتحقق من المدخلات وتنقيتها، وتقييد صلاحيات النموذج (أقل امتياز)، ومراجعة المخرجات الحساسة قبل تنفيذها.</p></div></div></div>
+</section>
+
+</main>
+
+<footer>
+  <p>أُعدّ هذا الدليل ليكون مرجعك الكامل قبل المقابلة. خذ نفساً عميقاً، راجع كل قسم، وتذكّر: الثقة تأتي من الفهم لا من الحفظ. بالتوفيق! 🚀</p>
+</footer>
+
+<script>
+  // progress bar
+  const prog=document.getElementById('progress');
+  window.addEventListener('scroll',()=>{
+    const h=document.documentElement;
+    const scrolled=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+    prog.style.width=scrolled+'%';
+  });
+  // accordion
+  document.addEventListener('click',e=>{
+    const q=e.target.closest('.qa-q');
+    if(!q)return;
+    const qa=q.parentElement;
+    const a=qa.querySelector('.qa-a');
+    qa.classList.toggle('open');
+    if(qa.classList.contains('open')){a.style.maxHeight=a.scrollHeight+40+'px';}
+    else{a.style.maxHeight=0;}
+  });
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a13d4928ec60fb5b',t:'MTc4MjgyMzcxMg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
